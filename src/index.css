@@ -425,3 +425,22 @@ tbody tr:last-child > * { border-bottom: 0; }
 .card .slider { --c: var(--s); }
 .legend.small { gap: 6px 14px; font-size: 12.5px; margin-bottom: 8px; }
 .sw.dash { background: none; border-top: 2px dashed var(--ink); border-radius: 0; height: 0; width: 14px; }
+
+/* Section icons: small grey line icons beside key titles */
+.ico { width: 1.05em; height: 1.05em; vertical-align: -0.14em; margin-right: 0.42em; color: #6f6b66; flex: none; }
+h2 .ico { width: 0.9em; height: 0.9em; vertical-align: -0.08em; }
+.kpi h3 .ico { width: 21px; height: 21px; vertical-align: -4px; margin-right: 8px; }
+.ico-badge { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #f3f1ed; border: 1px solid var(--hairline); color: #55524e; flex: none; }
+.ico-badge .ico { width: 20px; height: 20px; margin: 0; vertical-align: 0; color: inherit; }
+.ov-head { display: flex; align-items: center; gap: 10px; }
+.card.ov .num { font-size: clamp(28px, 2.6vw, 40px); }
+.assume { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 28px; margin-top: 14px; }
+.assume > div { padding-left: 14px; border-left: 2px solid var(--hairline); }
+.assume h4 { font: 600 14.5px/1.35 var(--text-font); color: var(--ink); margin: 0 0 8px; }
+.assume .list { font-size: 13.5px; }
+.assume .list li { margin-bottom: 6px; }
+.tag { display: inline-block; font: 500 11px/1 var(--data); letter-spacing: 0.02em; color: var(--mute); background: #f3f1ed; border-radius: 99px; padding: 4px 8px; margin-left: 4px; vertical-align: 1px; white-space: nowrap; }
+.tag.sim { color: var(--blue-ink); background: var(--blue-wash); }
+.scen .info { width: 16px; height: 16px; margin-left: 6px; font-size: 10.5px; vertical-align: 1px; }
+.card > h3 + .kpis { margin-top: 26px; }
+@media (max-width: 900px) { .assume { grid-template-columns: 1fr; } }

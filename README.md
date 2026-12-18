@@ -85,7 +85,7 @@ Illustrative sizes are labelled as such. Details are in [docs/SOURCES.md](docs/S
 - **Ramp vs peak:** peak-first scheduling can steepen the worst ramp by about 1 GW.
 
 ## 9. Live demo
-Open the dashboard and pick a day, or select one on the year map. Press **Play the day**. Then set the new data-center
+Start with the **Executive summary**: the results against the targets, and the baseline and assumptions behind them. Then open the dashboard and pick a day, or select one on the year map. Press **Play the day**. Then set the new data-center
 load and the levers, and read the gap waterfall. **Recommendation & delivery** turns the results into a decision
 memo, with who owns each lever and how long each takes.
 

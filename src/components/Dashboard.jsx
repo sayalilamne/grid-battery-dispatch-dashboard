@@ -4,6 +4,7 @@ import { C, LEVER_NAMES, dateLabel, dayRows, fmtGW, fmtInt, hourLabel, touPeriod
 import { BatteryBars, Heatmap, HostingBars, Lines, Tank, Waterfall } from './Charts'
 import { Slider } from './InputsBar'
 import Info from './Info'
+import Icon from './Icons'
 
 const hi = (t) => <span className="hi">{t}</span>
 
@@ -26,10 +27,8 @@ export default function Dashboard({ data, grid, res, day, setDay, lv }) {
 
   return (
     <>
-      <Summary data={data} grid={grid} res={res} lv={lv} />
-
       <section className="scene">
-        <div className="scene-head"><h2>1 · The problem: too much sun at noon, not enough at 7 pm<Info text={'Net load is demand minus utility solar and wind: what every other resource must supply.\nPress Play the day to watch it, or pick another day in the inputs or on the year map.'} /></h2>
+        <div className="scene-head"><h2><Icon name="problem" />1 · The problem: too much sun at noon, not enough at 7 pm<Info text={'Net load is demand minus utility solar and wind: what every other resource must supply.\nPress Play the day to watch it, or pick another day in the inputs or on the year map.'} /></h2>
           <p className="scene-lede">On {hi(dateLabel(day, { day: 'numeric', month: 'long' }))}, net load fell to {hi(fmtGW(Math.min(...pick(grid.nl0))))} at midday and climbed to {hi(fmtGW(Math.max(...pick(grid.nl0))))} by evening, before any storage.</p></div>
         <div className="cols g-2-1">
           <div className="card chart">
@@ -60,7 +59,7 @@ export default function Dashboard({ data, grid, res, day, setDay, lv }) {
       </section>
 
       <section className="scene">
-        <div className="scene-head"><h2>2 · The fix: levers, fastest first<Info text={'Crimson is 2025 as it ran with its real battery fleet, plus any new load you set. Blue is the same day with the levers.\nThe dashed line is the target: never above 2025’s worst evening peak.'} /></h2>
+        <div className="scene-head"><h2><Icon name="answer" />2 · The fix: levers, fastest first<Info text={'Crimson is 2025 as it ran with its real battery fleet, plus any new load you set. Blue is the same day with the levers.\nThe dashed line is the target: never above 2025’s worst evening peak.'} /></h2>
           <p className="scene-lede">Operate the existing fleet smarter (months), make new data centers flexible (part of their connection agreement), shift demand (1 to 2 years), then build only the storage still needed (years).</p></div>
         <div className="card chart">
           <h3>Net load on {dateLabel(day, { day: 'numeric', month: 'long' })}: before and after the levers</h3>
@@ -117,28 +116,73 @@ function flexText(res, lv) {
   return <> The flexible data centers cut back in {hi(hours + ' hours')} of the year, {hi(pct.toFixed(2) + '%')} of their energy (the Duke study benchmark is 0.25% to 1%).</>
 }
 
-function Summary({ data, grid, res, lv }) {
+export function Summary({ data, grid, res, lv }) {
   const st = Object.values(res.stats), start = st[0], end = st[st.length - 1]
   const final = end
   const storage = res.newStorageMw
   const k = [
-    ['Worst evening peak', 'other resources must cover', fmtGW(final.peak_mw), `target ${fmtGW(grid.targetPeak)}`, final.peak_mw <= grid.targetPeak + 1],
-    ['Gap to target', res.limit ? 'after the faster levers' : 'from the new load, after all levers', fmtGW(final.peak_gap_mw, 2), res.limit ? `${fmtGW(res.limit.peak_gap_mw, 2)} even with unlimited storage` : `was ${fmtGW(start.peak_gap_mw, 2)}`, final.peak_gap_mw <= 1],
-    ['New storage needed', '4-hour batteries, grid-led', Number.isFinite(storage) ? fmtGW(storage, 2) : 'Not reachable', Number.isFinite(storage) ? 'solved by the model' : 'needs firm capacity', Number.isFinite(storage)],
-    ['Steepest evening ramp', '3 hours, worst day of the year', fmtGW(final.max_ramp_mw), `target ${fmtGW(grid.targetRamp)}`, final.max_ramp_mw <= grid.targetRamp + 1],
-    ['Days over the peak target', 'out of 365', String(final.days_over_peak_target), `was ${start.days_over_peak_target}`, final.days_over_peak_target === 0],
-    ['Midday oversupply used', 'system curtailment absorbed vs 2025', `${(final.system_curtailment_absorbed_mwh / 1000).toFixed(0)} GWh`, `of ${(data.hours.cus.reduce((a, b) => a + b, 0) / 1e6).toFixed(2)} TWh curtailed`, true],
+    ['peak', 'Worst evening peak', 'other resources must cover', fmtGW(final.peak_mw), `target ${fmtGW(grid.targetPeak)}`, final.peak_mw <= grid.targetPeak + 1],
+    ['gap', 'Gap to target', res.limit ? 'after the faster levers' : 'from the new load, after all levers', fmtGW(final.peak_gap_mw, 2), res.limit ? `${fmtGW(res.limit.peak_gap_mw, 2)} even with unlimited storage` : `was ${fmtGW(start.peak_gap_mw, 2)}`, final.peak_gap_mw <= 1],
+    ['storage', 'New storage needed', '4-hour batteries, grid-led', Number.isFinite(storage) ? fmtGW(storage, 2) : 'Not reachable', Number.isFinite(storage) ? 'solved by the model' : 'needs firm capacity', Number.isFinite(storage)],
+    ['ramp', 'Steepest evening ramp', '3 hours, worst day of the year', fmtGW(final.max_ramp_mw), `target ${fmtGW(grid.targetRamp)}`, final.max_ramp_mw <= grid.targetRamp + 1],
+    ['days', 'Days over the peak target', 'out of 365', String(final.days_over_peak_target), `was ${start.days_over_peak_target}`, final.days_over_peak_target === 0],
+    ['sun', 'Midday oversupply used', 'system curtailment absorbed vs 2025', `${(final.system_curtailment_absorbed_mwh / 1000).toFixed(0)} GWh`, `of ${(data.hours.cus.reduce((a, b) => a + b, 0) / 1e6).toFixed(2)} TWh curtailed`, true],
   ]
   return (
-    <section className="scene">
-      <div className="scene-head"><h2>Executive summary<Info text={'Targets hold the grid to 2025’s own limits: other resources never cover a higher evening peak, or a steeper 3-hour ramp, than they did in 2025.\nChange the new load and the levers in the inputs above.'} /></h2></div>
+    <>
+      <div className="page-head"><h2 className="page-title">Executive summary<Info text={'The result for the inputs above, against 2025’s own limits: other resources never cover a higher evening peak, or a steeper 3-hour ramp, than they did in 2025.\nChange the new load and the levers in the inputs; the Dashboard shows how each result comes about.'} /></h2></div>
       <div className="card">
-        <div className="kpis">{k.map(([name, sub, val, vs, ok]) => (
-          <div className="kpi plain" key={name}><div><h3>{name}</h3><small>{sub}</small><div className="num">{val}</div><div className="vs"><span className={ok ? 'good' : 'bad'}>{ok ? '✓ ' : '✕ '}</span>{vs}</div></div></div>
+        <h3><Icon name="summary" />Results against the targets</h3>
+        <div className="kpis">{k.map(([icon, name, sub, val, vs, ok]) => (
+          <div className="kpi plain" key={name}><div><h3><Icon name={icon} />{name}</h3><small>{sub}</small><div className="num">{val}</div><div className="vs"><span className={ok ? 'good' : 'bad'}>{ok ? '✓ ' : '✕ '}</span>{vs}</div></div></div>
         ))}</div>
         <p className="finding">{lv.dc_mw ? <>Adding {hi(fmtGW(lv.dc_mw))} of {lv.dc_flexible ? 'flexible' : 'rigid'} data-center load: </> : <>With no new load: </>}{waterfallText(res)}{flexText(res, lv)}{lv.operate_smarter && final.max_ramp_mw > grid.targetRamp + 1 && ' Watch the ramp: peak-first scheduling stops the fleet discharging during the climb, so the worst 3-hour ramp ends a little steeper than in 2025. The operator has to choose which limit binds.'}</p>
       </div>
-    </section>
+      <Assumptions data={data} lv={lv} />
+    </>
+  )
+}
+
+const LIST = (items) => <ul className="list">{items.map(([b, t], i) => <li key={i}><b>{b}</b> {t}</li>)}</ul>
+
+// What the baseline is, what the inputs set, and what both share. The middle column follows the inputs live.
+function Assumptions({ data, lv }) {
+  const f = data.levers.fleet, a = data.levers.assumptions
+  const maxP = Math.max(...Object.values(f.power_mw_by_month)), maxE = Math.max(...Object.values(f.energy_mwh_by_month))
+  return (
+    <div className="card gap">
+      <h3><Icon name="assume" />Baseline and assumptions</h3>
+      <p className="sub">Every result compares two runs of the same 8,760 hours. Only the middle column changes with the inputs.</p>
+      <div className="assume">
+        <div>
+          <h4><Icon name="baseline" />Baseline: 2025 as it ran <span className="tag">real data, fixed</span></h4>
+          {LIST([
+            ['Grid:', 'CAISO demand, utility solar and wind, every hour of 2025.'],
+            ['Battery fleet:', `CAISO’s real fleet, exactly as it ran: up to ${fmtGW(maxP)} and ${(maxE / 1000).toFixed(1)} GWh a day, ${(f.rte_measured * 100).toFixed(1)}% round-trip (measured).`],
+            ['New load:', 'none.'],
+            ['Sets the targets:', `worst evening peak ${fmtGW(data.targets.peak_mw)}, steepest 3-hour ramp ${fmtGW(data.targets.max_ramp_mw)}.`],
+          ])}
+        </div>
+        <div>
+          <h4><Icon name="inputs" />With the levers <span className="tag sim">your inputs, live</span></h4>
+          {LIST([
+            ['New data centers:', lv.dc_mw ? `${fmtGW(lv.dc_mw)}, ${lv.dc_flexible ? `flexible: cut by up to ${Math.round(a.flex_share * 100)}% in the hours that would break the target` : 'rigid: flat, every hour'}.` : 'none.'],
+            ['Battery fleet:', lv.operate_smarter ? 'the same fleet and the same energy each day as in 2025, re-timed to the grid’s needs.' : 'as it ran in 2025.'],
+            ['Demand response / TOU:', lv.shift_mw ? `up to ${fmtGW(lv.shift_mw)} for up to ${a.shift_hours} hours a day, moved within the same day.` : 'off.'],
+            ['New storage:', `solved: the smallest amount of 4-hour batteries that meets the target, ${Math.round(a.new_battery_rte * 100)}% round-trip (NREL), charged 10–90%.`],
+          ])}
+        </div>
+        <div>
+          <h4><Icon name="assume" />Same in both <span className="tag">simplifications</span></h4>
+          {LIST([
+            ['Perfect foresight:', 'each day is known in advance, so smarter scheduling is an upper bound.'],
+            ['One cycle a day:', 'battery days run 7 am to 7 am.'],
+            ['Not modelled:', 'transmission limits and location; prices do not react to the batteries.'],
+            ['Sizes:', 'the CEC +2.3 GW forecast and 5.1 GW signed are sourced; the 1 GW of demand response and the 50% flexibility are illustrative.'],
+          ])}
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -149,7 +193,7 @@ function Impact({ grid, res, data }) {
   const months = data.dates.map((x, i) => (x.endsWith('-01') ? i : null)).filter((i) => i != null)
   return (
     <section className="scene">
-      <div className="scene-head"><h2>3 · Impact against the targets<Info text={'Each day’s highest net load across 2025, before and after the levers. Days above the dashed line break the peak target.\nThe table shows every step of the stack.'} /></h2></div>
+      <div className="scene-head"><h2><Icon name="target" />3 · Impact against the targets<Info text={'Each day’s highest net load across 2025, before and after the levers. Days above the dashed line break the peak target.\nThe table shows every step of the stack.'} /></h2></div>
       <div className="card chart">
         <h3>Each day’s highest net load, 2025</h3>
         <Lines x={base} xTicks={months} xLabel={(i) => dateLabel(data.dates[i], { month: 'short' })} tipTitle={(i) => dateLabel(data.dates[i], { weekday: 'short', day: 'numeric', month: 'short' })}
@@ -196,7 +240,7 @@ function BatteryZoom({ data, day, rows, hours, cursor }) {
   const peakCut = Math.max(...nlDay) - Math.max(...nlDay.map((v, i) => v + r.charge[rows[i]] - r.discharge[rows[i]]))
   return (
     <section className="scene">
-      <div className="scene-head"><h2>4 · Zoom in: how one battery works<Info text={'One 100 MW / 400 MWh battery, the size of AES Alamitos in Long Beach. MW is how fast it can charge or discharge (the pipe); MWh is how much it holds (the tank).\nHover over a bar to see why the battery did what it did that hour.'} /></h2>
+      <div className="scene-head"><h2><Icon name="zoom" />4 · Zoom in: how one battery works<Info text={'One 100 MW / 400 MWh battery, the size of AES Alamitos in Long Beach. MW is how fast it can charge or discharge (the pipe); MWh is how much it holds (the tank).\nHover over a bar to see why the battery did what it did that hour.'} /></h2>
         <p className="scene-lede">The rules the fleet follows, one battery at a time. A “4-hour” battery run between {Math.round(b.soc_min * 100)}% and {Math.round(b.soc_max * 100)}% delivers {hi(d.deliverable_mwh.toFixed(0) + ' MWh')}: {hi(d.hours_full_power_discharge.toFixed(1) + ' hours')} at full power.</p></div>
       <div className="card">
         <div className="zoom-controls">
@@ -255,7 +299,7 @@ function Signals({ data, day, rows, hours, xTicks, xLabel, tipTitle, cursor }) {
   const h24 = [...Array(24).keys()]
   return (
     <section className="scene">
-      <div className="scene-head"><h2>5 · Market and operating signals<Info text={'LMP (locational marginal price) is the wholesale price CAISO sets every hour at each location: the operator’s main signal.\nTOU (time-of-use) is a retail tariff a customer pays: an extra, behind-the-meter layer that shifts demand, not a grid dispatch signal.'} /></h2>
+      <div className="scene-head"><h2><Icon name="signal" />5 · Market and operating signals<Info text={'LMP (locational marginal price) is the wholesale price CAISO sets every hour at each location: the operator’s main signal.\nTOU (time-of-use) is a retail tariff a customer pays: an extra, behind-the-meter layer that shifts demand, not a grid dispatch signal.'} /></h2>
         <p className="scene-lede">Prices follow net load closely (correlation 0.87 over 2025), so a battery that follows prices mostly helps the grid. They part ways on some winter days, and in grid-stress hours where reserve matters more than price.</p></div>
       <div className="cols g-2">
         <div className="card chart">

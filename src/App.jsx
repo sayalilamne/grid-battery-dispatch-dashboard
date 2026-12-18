@@ -3,7 +3,7 @@ import { useSectionMotion } from './lib/motion'
 import { Grid } from './lib/levers'
 import Stepper, { STEPS } from './components/Stepper'
 import InputsBar from './components/InputsBar'
-import Dashboard from './components/Dashboard'
+import Dashboard, { Summary } from './components/Dashboard'
 import { Method, Overview, Recommendation } from './components/Pages'
 
 const LOGO = import.meta.env.BASE_URL + 'logo.svg'
@@ -60,11 +60,12 @@ export default function App() {
         </header>
       </div>
       <Stepper step={step} onSelect={select} compact={full} />
-      {step === 'dashboard' && ready && <InputsBar data={data} day={day} setDay={setDay} lv={lv} setLv={setLv} busy={busy} onReset={() => { setLv(DEFAULT_LV); setDay(data.featured.summer_peak.date) }} />}
+      {(step === 'dashboard' || step === 'summary') && ready && <InputsBar data={data} day={day} setDay={setDay} lv={lv} setLv={setLv} busy={busy} onReset={() => { setLv(DEFAULT_LV); setDay(data.featured.summer_peak.date) }} />}
 
       <main className="wrap">
         {!ready && <p className="loading">Loading 8,760 hours of CAISO data…</p>}
-        {ready && step === 'overview' && <section className="page" key="overview"><Overview data={data} onOpen={() => select('dashboard')} /></section>}
+        {ready && step === 'overview' && <section className="page" key="overview"><Overview data={data} onOpen={() => select('summary')} /></section>}
+        {ready && step === 'summary' && <section className="page" key="summary"><Summary data={data} grid={grid} res={res} lv={lv} /><PageNav step={step} onSelect={select} /></section>}
         {ready && step === 'dashboard' && <section className="page" key="dashboard"><Dashboard data={data} grid={grid} res={res} day={day} setDay={setDay} lv={lv} /><PageNav step={step} onSelect={select} /></section>}
         {ready && step === 'recommendation' && <section className="page" key="recommendation"><Recommendation data={data} /><PageNav step={step} onSelect={select} /></section>}
         {ready && step === 'method' && <section className="page" key="method"><Method data={data} /><PageNav step={step} onSelect={select} /></section>}

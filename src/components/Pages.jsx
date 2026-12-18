@@ -1,5 +1,6 @@
 import { fmtGW } from '../lib/util'
 import Info from './Info'
+import Icon from './Icons'
 
 const REPO = 'https://github.com/sayalilamne/grid-battery-dispatch-dashboard'
 const hi = (t) => <span className="hi">{t}</span>
@@ -9,16 +10,16 @@ export function Overview({ data, onOpen }) {
   return (
     <>
       <div className="cols g-3">
-        <div className="card ov"><small>The problem</small><div className="num">{fmtGW(data.grid_conditions.q3_when_does_the_evening_ramp_occur.median_ramp_mw)}</div><p>California’s typical evening ramp in 2025: net load climbs this much in 3 hours as solar fades, while {(data.grid_conditions.curtailment.annual_mwh / 1e6).toFixed(1)} TWh of midday wind and solar was curtailed. New data-center load makes the evening harder.</p></div>
-        <div className="card ov"><small>The target</small><div className="num">{fmtGW(data.targets.peak_mw)}</div><p>Hold the grid to 2025’s own limits: other resources never cover a higher evening peak, or a steeper 3-hour ramp ({fmtGW(data.targets.max_ramp_mw)}), than in 2025, even as new load arrives.</p></div>
-        <div className="card ov"><small>The answer</small><div className="num">{fmtGW(hc.operate_smarter)} → {fmtGW(hc.flexible_dc_with_all_levers)}</div><p>New load the grid can host. Smarter scheduling of today’s batteries frees {hi(fmtGW(hc.operate_smarter))} with no new hardware. Flexible data centers plus the other levers raise it to {hi(fmtGW(hc.flexible_dc_with_all_levers))}. Rigid load beyond {fmtGW(hc.plus_storage_any_amount)} cannot be held by 4-hour batteries alone.</p></div>
+        <div className="card ov"><div className="ov-head"><Icon name="problem" badge /><small>The problem</small></div><div className="num">{fmtGW(data.grid_conditions.q3_when_does_the_evening_ramp_occur.median_ramp_mw)}</div><p>California’s typical evening ramp in 2025: net load climbs this much in 3 hours as solar fades, while {(data.grid_conditions.curtailment.annual_mwh / 1e6).toFixed(1)} TWh of midday wind and solar was curtailed. New data-center load makes the evening harder.</p></div>
+        <div className="card ov"><div className="ov-head"><Icon name="target" badge /><small>The target</small></div><div className="num">{fmtGW(data.targets.peak_mw)}</div><p>Hold the grid to 2025’s own limits: other resources never cover a higher evening peak, or a steeper 3-hour ramp ({fmtGW(data.targets.max_ramp_mw)}), than in 2025, even as new load arrives.</p></div>
+        <div className="card ov"><div className="ov-head"><Icon name="answer" badge /><small>The answer</small></div><div className="num">{fmtGW(hc.operate_smarter)} → {fmtGW(hc.flexible_dc_with_all_levers)}</div><p>New load the grid can host. Smarter scheduling of today’s batteries frees {hi(fmtGW(hc.operate_smarter))} with no new hardware. Flexible data centers plus the other levers raise it to {hi(fmtGW(hc.flexible_dc_with_all_levers))}. Rigid load beyond {fmtGW(hc.plus_storage_any_amount)} cannot be held by 4-hour batteries alone.</p></div>
       </div>
       <div className="card gap">
         <h2>How to use it</h2>
         <ol className="how">
-          <li><h3>See the problem</h3><p>Open the <b>Dashboard</b>. Pick a day, or select any day on the year map, and press <b>Play the day</b> to watch the duck curve form.</p></li>
+          <li><h3>See the answer</h3><p>The <b>Executive summary</b> shows the result against the targets, and the baseline and assumptions behind it. Then open the <b>Dashboard</b>: pick a day, or select any day on the year map, and press <b>Play the day</b> to watch the duck curve form.</p></li>
           <li><h3>Add new load and levers</h3><p>Set the <b>new data-center load</b>, make it rigid or flexible, and choose the levers. The model re-runs all 8,760 hours of 2025 and solves for the storage still needed.</p></li>
-          <li><h3>Read the decision</h3><p>The <b>gap waterfall</b> and targets show what closes the gap. <b>Recommendation &amp; delivery</b> turns it into a decision memo, with who owns each lever and how long each takes.</p></li>
+          <li><h3>Read the decision</h3><p>The <b>gap waterfall</b> shows what closes the gap. <b>Recommendation &amp; delivery</b> turns it into a decision memo, with who owns each lever and how long each takes.</p></li>
         </ol>
       </div>
       <div className="cols g-2 gap">
@@ -26,7 +27,7 @@ export function Overview({ data, onOpen }) {
         <div className="card"><h3>Resources</h3><ul className="list"><li>Real 2025 CAISO data, hour by hour. Nothing is made up; illustrative sizes are labelled.</li><li>Every rule is tested in Python and re-checked in the browser.</li></ul>
           <p className="links"><a className="btn" href={REPO} target="_blank" rel="noopener">View the code on GitHub <span className="arr" aria-hidden="true">↗</span></a></p></div>
       </div>
-      <div className="page-nav"><span /><button className="btn primary" onClick={onOpen}>Open the dashboard <span className="arr" aria-hidden="true">→</span></button></div>
+      <div className="page-nav"><span /><button className="btn primary" onClick={onOpen}>See the executive summary <span className="arr" aria-hidden="true">→</span></button></div>
     </>
   )
 }
@@ -38,13 +39,14 @@ export function Recommendation({ data }) {
     <>
       <div className="page-head"><h2 className="page-title">Recommendation &amp; delivery<Info text="A one-page decision memo for a grid planner, then what implementing it would take: owners, timelines and dependencies." /></h2></div>
       <div className="card memo">
-        <h3>Decision memo</h3>
+        <h3><Icon name="memo" />Decision memo</h3>
         <dl className="memo-dl">
           <dt>Decision</dt><dd>Which flexibility levers should CAISO and California regulators pursue so that new data-center load does not raise the evening reliability risk above 2025’s?</dd>
           <dt>Problem</dt><dd>High solar leaves a deep midday surplus and a {fmtGW(data.grid_conditions.q3_when_does_the_evening_ramp_occur.median_ramp_mw)} typical evening ramp. Every MW of flat new load adds a MW to the evening peak. The CEC forecasts +2.3 GW of data centers by 2030; utilities have already signed 5.1 GW.</dd>
           <dt>Goals</dt><dd>Keep the worst evening peak at or below {fmtGW(data.targets.peak_mw)} and the steepest 3-hour ramp at or below {fmtGW(data.targets.max_ramp_mw)} (both 2025 levels). Use midday surplus rather than curtail it.</dd>
           <dt>Non-goals</dt><dd>Project economics, market design detail, transmission siting. Those follow once the size of each lever is agreed.</dd>
         </dl>
+        <h3 className="gap-sm"><Icon name="options" />Options</h3>
         <div className="table-scroll"><table>
           <thead><tr><th>Option</th><th>Effect in the model</th><th>Time to deliver</th><th>Main risk</th></tr></thead>
           <tbody>
@@ -55,10 +57,10 @@ export function Recommendation({ data }) {
           </tbody>
         </table></div>
         <div className="rec">
-          <h3>Recommendation</h3>
+          <h3><Icon name="recommend" />Recommendation</h3>
           <p>{hi('Do all four, in that order, and make flexibility a condition of large new connections.')} Smarter scheduling and flexible connections are the cheapest megawatts and the fastest. Storage is still needed, but sized to the gap the faster levers leave, not to the full new load. Beyond about {fmtGW(hc.plus_storage_any_amount)} of rigid load, plan firm or longer-duration capacity: 4-hour batteries run out of energy on long heat-wave evenings.</p>
         </div>
-        <h3 className="gap-sm">Risks to watch</h3>
+        <h3 className="gap-sm"><Icon name="risk" />Risks to watch</h3>
         <ul className="list">
           <li><b>Forecast error.</b> The model knows each day in advance. Real dispatch must hold back for uncertainty, so treat lever 1 as an upper bound.</li>
           <li><b>Ramp vs peak.</b> Peak-first scheduling can steepen the worst ramp by about 1 GW. Ramp products and state-of-charge rules need to cover both.</li>
@@ -66,7 +68,7 @@ export function Recommendation({ data }) {
         </ul>
       </div>
       <div className="card gap">
-        <h3>What it would take</h3>
+        <h3><Icon name="owners" />What it would take</h3>
         <p className="sub">Who owns each lever, how it changes, and what it depends on.</p>
         <div className="table-scroll"><table className="owners">
           <thead><tr><th>Lever</th><th>Owner</th><th>Mechanism</th><th>Time</th><th>Dependencies</th></tr></thead>

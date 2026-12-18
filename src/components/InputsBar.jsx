@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { dateLabel } from '../lib/util'
+import Info from './Info'
 
 export const PRESETS = {
   today: { name: 'Today: no new load', dc_mw: 0 },
@@ -20,8 +21,8 @@ export default function InputsBar({ data, day, setDay, lv, setLv, busy, onReset 
     <section className={'inputs is-sim' + (open ? '' : ' closed')} aria-label="Scenario inputs">
       <div className="wrap inputs-in grid-inputs">
         <div className="tabs" role="group" aria-label="Scenario">
-          <div className="scen"><i className="sw b" />2025 as it ran<small>baseline</small></div>
-          <div className="scen"><i className="sw s" />With the levers<small>{busy ? 'updating…' : 'simulation'}</small></div>
+          <div className="scen"><i className="sw b" /><span>2025 as it ran<Info text={'The baseline: real CAISO demand, solar, wind and battery fleet for every hour of 2025, with no new load. It sets the targets.\nThe Executive summary lists every assumption.'} /></span><small>baseline</small></div>
+          <div className="scen"><i className="sw s" /><span>With the levers<Info text={'The same 2025 hours plus the new load and levers set here. New 4-hour storage is then solved automatically.'} /></span><small>{busy ? 'updating…' : 'simulation'}</small></div>
         </div>
         {open && (
           <div className="inputs-body">
@@ -61,7 +62,7 @@ export default function InputsBar({ data, day, setDay, lv, setLv, busy, onReset 
             </div>
             <div className="sliders two">
               <Slider label="New data-center load" value={lv.dc_mw} min={0} max={8000} step={100} fmt={(v) => (v / 1000).toFixed(1) + ' GW'} onChange={(dc_mw) => set({ dc_mw })} />
-              <Slider label="Demand response / TOU, up to 4 h a day" value={lv.shift_mw} min={0} max={3000} step={100} fmt={(v) => (v / 1000).toFixed(1) + ' GW'} onChange={(shift_mw) => set({ shift_mw })} />
+              <Slider label="Demand response / TOU (4 h a day)" value={lv.shift_mw} min={0} max={3000} step={100} fmt={(v) => (v / 1000).toFixed(1) + ' GW'} onChange={(shift_mw) => set({ shift_mw })} />
               <p className="auto-note">New 4-hour storage is <b>solved</b>: the smallest amount that meets the target.</p>
             </div>
           </div>
