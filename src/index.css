@@ -444,3 +444,4 @@ h2 .ico { width: 0.9em; height: 0.9em; vertical-align: -0.08em; }
 .scen .info { width: 16px; height: 16px; margin-left: 6px; font-size: 10.5px; vertical-align: 1px; }
 .card > h3 + .kpis { margin-top: 26px; }
 @media (max-width: 900px) { .assume { grid-template-columns: 1fr; } }
+.hero .lede b { font-weight: 600; color: var(--ink); }

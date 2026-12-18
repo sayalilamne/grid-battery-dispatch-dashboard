@@ -53,7 +53,7 @@ export default function App() {
             <div>
               <h1>Grid Operations &amp; Battery Dispatch – Dashboard</h1>
               <p className="sub">CAISO grid · 44 GW peak · every hour of 2025</p>
-              <p className="lede">Keeping California’s evening grid reliable as solar and new data-center demand grow: which levers close the gap, and how fast.</p>
+              <p className="lede"><b>A planning tool for grid operators and utility planners</b> to keep California’s evening grid reliable as solar and new data-center demand grow: which levers close the gap, and how fast.</p>
             </div>
             <img className="mark" src={LOGO} alt="" width="128" height="128" />
           </div>

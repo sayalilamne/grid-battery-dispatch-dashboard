@@ -1,7 +1,7 @@
 # Grid Operations & Battery Dispatch – Dashboard
 
-**CAISO grid · 44 GW peak · every hour of 2025.** Keeping California's evening grid reliable as solar and new
-data-center demand grow: which levers close the gap, and how fast.
+**CAISO grid · 44 GW peak · every hour of 2025.** A planning tool for grid operators and utility planners to keep
+California's evening grid reliable as solar and new data-center demand grow: which levers close the gap, and how fast.
 
 **Live dashboard:** https://sayalilamne.com/grid-battery-dispatch-dashboard/
 
