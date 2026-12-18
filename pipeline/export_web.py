@@ -106,7 +106,7 @@ def main():
     sh = L.shift_demand(nl, g.hours, g.bdays, 1000, 4, g.target_peak)
     ref["levers"]["shift_1000x4_on_base_plus_3000"] = {"moved_mwh": float(np.clip(-sh, 0, None).sum()),
                                                        "peak_mw": float((nl + sh).max())}
-    for name, lv in {"cec_2030_rigid": L.Levers(dc_mw=2300, shift_mw=1000, shift_hours=4),
+    for name, lv in {"cec_2030_rigid": L.Levers(dc_mw=1800, shift_mw=1000, shift_hours=4),
                      "signed_2025_flexible": L.Levers(dc_mw=5100, dc_flexible=True, dc_flex_share=0.5, shift_mw=1000, shift_hours=4)}.items():
         e = g.evaluate(lv)
         ref["levers"][name] = {"storage_needed_mw": e["new_storage_mw"],

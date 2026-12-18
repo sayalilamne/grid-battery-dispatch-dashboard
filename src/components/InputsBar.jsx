@@ -4,8 +4,8 @@ import Info from './Info'
 
 export const PRESETS = {
   today: { name: 'Today: no new load', dc_mw: 0 },
-  cec: { name: 'CEC 2030: +2.3 GW', dc_mw: 2300 },
-  signed: { name: 'Signed: +5.1 GW', dc_mw: 5100 },
+  cec: { name: 'CEC 2030 forecast: +1.8 GW', dc_mw: 1800 },
+  signed: { name: 'Signed agreements: +5.1 GW', dc_mw: 5100 },
 }
 
 const presetKey = (lv) => Object.entries(PRESETS).find(([, p]) => p.dc_mw === lv.dc_mw)?.[0] ?? 'custom'

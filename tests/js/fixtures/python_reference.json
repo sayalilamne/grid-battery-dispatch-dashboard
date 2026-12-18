@@ -1115,23 +1115,22 @@
    "peak_mw": 34303.0
   },
   "cec_2030_rigid": {
-   "storage_needed_mw": 350.0,
+   "storage_needed_mw": 0.0,
    "steps": {
-    "baseline": 34603.0,
-    "operate_smarter": 33255.600000000006,
-    "shift_demand": 32459.83333333334,
-    "build_storage": 32287.735170130545
+    "baseline": 34103.0,
+    "operate_smarter": 32755.60000000001,
+    "shift_demand": 32303.000000000004
    },
    "final_stats": {
-    "peak_mw": 32287.735170130545,
-    "peak_gap_mw": 0.0,
+    "peak_mw": 32303.000000000004,
+    "peak_gap_mw": 3.637978807091713e-12,
     "days_over_peak_target": 0,
-    "max_ramp_mw": 16184.193579870469,
-    "median_ramp_mw": 10620.553961679303,
-    "days_over_ramp_target": 3,
-    "min_mw": 2688.112908858022,
-    "curtailment_absorbed_mwh": 2718364.9045829484,
-    "system_curtailment_absorbed_mwh": 421888.4121063863
+    "max_ramp_mw": 16425.8758737682,
+    "median_ramp_mw": 10875.83749679911,
+    "days_over_ramp_target": 4,
+    "min_mw": 2036.2615883849658,
+    "curtailment_absorbed_mwh": 2358062.1492106346,
+    "system_curtailment_absorbed_mwh": 357505.7004796529
    }
   },
   "signed_2025_flexible": {

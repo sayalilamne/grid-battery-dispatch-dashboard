@@ -40,7 +40,7 @@
  },
  "assumptions": {
   "dc_cases_mw": {
-   "cec_2030": 2300.0,
+   "cec_2030": 1800.0,
    "signed_2025": 5100.0
   },
   "shift_mw": 1000.0,
@@ -86,60 +86,53 @@
  },
  "waterfalls": {
   "cec_2030_rigid": {
-   "dc_mw": 2300.0,
+   "dc_mw": 1800.0,
    "flexible": false,
-   "storage_needed_mw": 350.0,
+   "storage_needed_mw": 0.0,
    "steps": [
     {
      "step": "baseline",
-     "peak_mw": 34604.0,
-     "gap_mw": 2300.0,
+     "peak_mw": 34104.0,
+     "gap_mw": 1800.0,
      "max_ramp_mw": 15479.0,
-     "days_over_peak_target": 6
+     "days_over_peak_target": 4
     },
     {
      "step": "operate_smarter",
-     "peak_mw": 33256.0,
-     "gap_mw": 952.0,
+     "peak_mw": 32756.0,
+     "gap_mw": 452.0,
      "max_ramp_mw": 16426.0,
      "days_over_peak_target": 1
     },
     {
      "step": "shift_demand",
-     "peak_mw": 32460.0,
-     "gap_mw": 156.0,
-     "max_ramp_mw": 16426.0,
-     "days_over_peak_target": 1
-    },
-    {
-     "step": "build_storage",
-     "peak_mw": 32288.0,
+     "peak_mw": 32304.0,
      "gap_mw": 0.0,
-     "max_ramp_mw": 16184.0,
+     "max_ramp_mw": 16426.0,
      "days_over_peak_target": 0
     }
    ],
    "shift": {
     "event_days": 1,
-    "mwh_moved": 4000.0
+    "mwh_moved": 2260.0
    }
   },
   "cec_2030_flexible": {
-   "dc_mw": 2300.0,
+   "dc_mw": 1800.0,
    "flexible": true,
    "storage_needed_mw": 0.0,
    "steps": [
     {
      "step": "baseline",
-     "peak_mw": 34604.0,
-     "gap_mw": 2300.0,
+     "peak_mw": 34104.0,
+     "gap_mw": 1800.0,
      "max_ramp_mw": 15479.0,
-     "days_over_peak_target": 6
+     "days_over_peak_target": 4
     },
     {
      "step": "operate_smarter",
-     "peak_mw": 33256.0,
-     "gap_mw": 952.0,
+     "peak_mw": 32756.0,
+     "gap_mw": 452.0,
      "max_ramp_mw": 16426.0,
      "days_over_peak_target": 1
     },
@@ -159,9 +152,9 @@
     }
    ],
    "flex": {
-    "hours_cut": 6,
-    "mwh_cut": 4937.0,
-    "share_of_dc_energy_pct": 0.02
+    "hours_cut": 5,
+    "mwh_cut": 2260.0,
+    "share_of_dc_energy_pct": 0.01
    },
    "shift": {
     "event_days": 0,

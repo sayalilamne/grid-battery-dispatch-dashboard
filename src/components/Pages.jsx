@@ -10,7 +10,7 @@ export function Overview({ data, onOpen }) {
   return (
     <>
       <div className="cols g-3">
-        <div className="card ov"><div className="ov-head"><Icon name="problem" badge /><small>The problem</small></div><div className="num">{fmtGW(data.grid_conditions.q3_when_does_the_evening_ramp_occur.median_ramp_mw)}</div><p>California’s typical evening ramp in 2025: net load climbs this much in 3 hours as solar fades, while {(data.grid_conditions.curtailment.annual_mwh / 1e6).toFixed(1)} TWh of midday wind and solar was curtailed. New data-center load makes the evening harder.</p></div>
+        <div className="card ov"><div className="ov-head"><Icon name="problem" badge /><small>The problem</small></div><div className="num">{fmtGW(data.grid_conditions.q3_when_does_the_evening_ramp_occur.median_ramp_mw)}</div><p>California’s typical evening ramp in 2025: before batteries, net load climbs this much in 3 hours as solar fades. The real battery fleet cut it to about {fmtGW(data.levers.layers.baseline.median_ramp_mw)}. Meanwhile {(data.grid_conditions.curtailment.annual_mwh / 1e6).toFixed(1)} TWh of midday wind and solar was curtailed. New data-center load makes the evening harder.</p></div>
         <div className="card ov"><div className="ov-head"><Icon name="target" badge /><small>The target</small></div><div className="num">{fmtGW(data.targets.peak_mw)}</div><p>Hold the grid to 2025’s own limits: other resources never cover a higher evening peak, or a steeper 3-hour ramp ({fmtGW(data.targets.max_ramp_mw)}), than in 2025, even as new load arrives.</p></div>
         <div className="card ov"><div className="ov-head"><Icon name="answer" badge /><small>The answer</small></div><div className="num">{fmtGW(hc.operate_smarter)} → {fmtGW(hc.flexible_dc_with_all_levers)}</div><p>New load the grid can host. Smarter scheduling of today’s batteries frees {hi(fmtGW(hc.operate_smarter))} with no new hardware. Flexible data centers plus the other levers raise it to {hi(fmtGW(hc.flexible_dc_with_all_levers))}. Rigid load beyond {fmtGW(hc.plus_storage_any_amount)} cannot be held by 4-hour batteries alone.</p></div>
       </div>
@@ -23,7 +23,7 @@ export function Overview({ data, onOpen }) {
         </ol>
       </div>
       <div className="cols g-2 gap">
-        <div className="card"><h3>In one line</h3><p>For the CEC’s 2030 forecast (+2.3 GW of data centers): operating smarter and 1 GW of demand response leave only {hi(fmtGW(w.cec_2030_rigid.storage_needed_mw, 2))} of storage to build, and {hi('none')} if the data centers are flexible. For the 5.1 GW already signed: {hi(fmtGW(w.signed_2025_rigid.storage_needed_mw))} of storage if rigid, {hi(fmtGW(w.signed_2025_flexible.storage_needed_mw, 2))} if flexible.</p></div>
+        <div className="card"><h3>In one line</h3><p>For the CEC’s 2030 forecast (+1.8 GW of data centers): operating today’s batteries smarter and 1 GW of demand response hold the evening peak with {hi(w.cec_2030_rigid.storage_needed_mw > 0 ? fmtGW(w.cec_2030_rigid.storage_needed_mw, 2) + ' of new storage' : 'no new storage')}. For the 5.1 GW already signed: {hi(fmtGW(w.signed_2025_rigid.storage_needed_mw))} of storage if rigid, {hi(fmtGW(w.signed_2025_flexible.storage_needed_mw, 2))} if flexible.</p></div>
         <div className="card"><h3>Resources</h3><ul className="list"><li>Real 2025 CAISO data, hour by hour. Nothing is made up; illustrative sizes are labelled.</li><li>Every rule is tested in Python and re-checked in the browser.</li></ul>
           <p className="links"><a className="btn" href={REPO} target="_blank" rel="noopener">View the code on GitHub <span className="arr" aria-hidden="true">↗</span></a></p></div>
       </div>
@@ -42,7 +42,7 @@ export function Recommendation({ data }) {
         <h3><Icon name="memo" />Decision memo</h3>
         <dl className="memo-dl">
           <dt>Decision</dt><dd>Which flexibility levers should CAISO and California regulators pursue so that new data-center load does not raise the evening reliability risk above 2025’s?</dd>
-          <dt>Problem</dt><dd>High solar leaves a deep midday surplus and a {fmtGW(data.grid_conditions.q3_when_does_the_evening_ramp_occur.median_ramp_mw)} typical evening ramp. Every MW of flat new load adds a MW to the evening peak. The CEC forecasts +2.3 GW of data centers by 2030; utilities have already signed 5.1 GW.</dd>
+          <dt>Problem</dt><dd>High solar leaves a deep midday surplus and a {fmtGW(data.grid_conditions.q3_when_does_the_evening_ramp_occur.median_ramp_mw)} typical evening ramp before batteries ({fmtGW(data.levers.layers.baseline.median_ramp_mw)} after the real fleet). Every MW of flat new load adds a MW to the evening peak. The CEC’s 2025 forecast adds 1.8 GW of data centers in CAISO by 2030 and 4.9 GW by 2040; utilities have already signed agreements for 5.1 GW.</dd>
           <dt>Goals</dt><dd>Keep the worst evening peak at or below {fmtGW(data.targets.peak_mw)} and the steepest 3-hour ramp at or below {fmtGW(data.targets.max_ramp_mw)} (both 2025 levels). Use midday surplus rather than curtail it.</dd>
           <dt>Non-goals</dt><dd>Project economics, market design detail, transmission siting. Those follow once the size of each lever is agreed.</dd>
         </dl>
@@ -58,7 +58,7 @@ export function Recommendation({ data }) {
         </table></div>
         <div className="rec">
           <h3><Icon name="recommend" />Recommendation</h3>
-          <p>{hi('Do all four, in that order, and make flexibility a condition of large new connections.')} Smarter scheduling and flexible connections are the cheapest megawatts and the fastest. Storage is still needed, but sized to the gap the faster levers leave, not to the full new load. Beyond about {fmtGW(hc.plus_storage_any_amount)} of rigid load, plan firm or longer-duration capacity: 4-hour batteries run out of energy on long heat-wave evenings.</p>
+          <p>{hi('Do all four, in that order, and make flexibility a condition of large new connections.')} Smarter scheduling and flexible connections are the cheapest megawatts and the fastest. For the CEC’s forecast they are enough on the peak. If the 5.1 GW already signed connects rigid, storage is needed: size it to the gap the faster levers leave ({fmtGW(w.signed_2025_rigid.storage_needed_mw)}), not to the full new load. Beyond about {fmtGW(hc.plus_storage_any_amount)} of rigid load, plan firm or longer-duration capacity: 4-hour batteries run out of energy on long heat-wave evenings.</p>
         </div>
         <h3 className="gap-sm"><Icon name="risk" />Risks to watch</h3>
         <ul className="list">
@@ -125,7 +125,8 @@ export function Method({ data }) {
         <ul className="list src cols2">
           <li><b>CAISO</b> Today’s Outlook (demand, fuel mix, batteries); Production &amp; Curtailments data 2025; OASIS PRC_LMP and PRC_INTVL_LMP, TH_SP15_GEN-APND</li>
           <li><b>CAISO Department of Market Monitoring</b> 2024 Special Report on Battery Storage (fleet about 13 GW, Dec 2024)</li>
-          <li><b>California Energy Commission</b> data-center load forecast: +2.3 GW by 2030 (as cited by CAISO, June 2025); utilities’ signed agreements 5.1 GW (Dec 2025)</li>
+          <li><b>California Energy Commission</b> 2025 IEPR forecast: data centers in CAISO +1.8 GW by 2030, +4.9 GW by 2040 (as cited by CAISO, Jan 2026); utilities’ signed agreements 5,086 MW (Dec 2025)</li>
+          <li><b>CAISO</b> 2025 Summer Loads and Resources Assessment: about 1.1 GW of demand response modelled in summer</li>
           <li><b>Duke Nicholas Institute</b> Rethinking Load Growth (2025): 76 GW of US flexible load at 0.25% curtailment</li>
           <li><b>NREL</b> Annual Technology Baseline: utility-scale battery round-trip efficiency 85%; <b>US EIA</b>: measured fleet 82% (2019)</li>
           <li><b>AES Alamitos</b> 100 MW / 400 MWh, Long Beach (2021): the size of the zoom-in battery</li>

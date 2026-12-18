@@ -7,7 +7,7 @@ import Dashboard, { Summary } from './components/Dashboard'
 import { Method, Overview, Recommendation } from './components/Pages'
 
 const LOGO = import.meta.env.BASE_URL + 'logo.svg'
-const DEFAULT_LV = { dc_mw: 2300, dc_flexible: false, dc_flex_share: 0.5, operate_smarter: true, shift_mw: 1000, shift_hours: 4 }
+const DEFAULT_LV = { dc_mw: 1800, dc_flexible: false, dc_flex_share: 0.5, operate_smarter: true, shift_mw: 1000, shift_hours: 4 }
 const fromHash = () => STEPS.find(([id]) => '#' + id === location.hash)?.[0] ?? 'overview'
 
 export default function App() {
@@ -17,12 +17,16 @@ export default function App() {
   const [lv, setLv] = useState(DEFAULT_LV)
   const [res, setRes] = useState(null)
   const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
   const full = step !== 'overview'
   const grid = useMemo(() => (data ? new Grid(data) : null), [data])
   useSectionMotion(step + (data ? '1' : '0'))
 
   useEffect(() => {
-    fetch(import.meta.env.BASE_URL + 'data/grid_2025.json').then((r) => r.json()).then((d) => { setData(d); setDay(d.featured.summer_peak.date) })
+    fetch(import.meta.env.BASE_URL + 'data/grid_2025.json')
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json() })
+      .then((d) => { setData(d); setDay(d.featured.summer_peak.date) })
+      .catch(() => setFailed(true))
   }, [])
 
   // Re-run the year when the levers change (about half a second), a moment after the last change.
@@ -63,7 +67,8 @@ export default function App() {
       {(step === 'dashboard' || step === 'summary') && ready && <InputsBar data={data} day={day} setDay={setDay} lv={lv} setLv={setLv} busy={busy} onReset={() => { setLv(DEFAULT_LV); setDay(data.featured.summer_peak.date) }} />}
 
       <main className="wrap">
-        {!ready && <p className="loading">Loading 8,760 hours of CAISO data…</p>}
+        {!ready && !failed && <p className="loading" role="status">Loading 8,760 hours of CAISO data…</p>}
+        {failed && <p className="loading" role="alert">The 2025 CAISO data could not be loaded. Check your connection and reload the page.</p>}
         {ready && step === 'overview' && <section className="page" key="overview"><Overview data={data} onOpen={() => select('summary')} /></section>}
         {ready && step === 'summary' && <section className="page" key="summary"><Summary data={data} grid={grid} res={res} lv={lv} /><PageNav step={step} onSelect={select} /></section>}
         {ready && step === 'dashboard' && <section className="page" key="dashboard"><Dashboard data={data} grid={grid} res={res} day={day} setDay={setDay} lv={lv} /><PageNav step={step} onSelect={select} /></section>}

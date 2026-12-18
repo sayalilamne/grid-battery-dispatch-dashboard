@@ -1,8 +1,8 @@
 # Grid Operations & Battery Dispatch – Dashboard: Plan (v2)
 
-**Status:** v2 agreed 18 Dec 2026. It replaces the v1 plan of 17 Dec, now in [archive/PLAN_v1.md](archive/PLAN_v1.md).
-Phases 1 and 2 (the data, and dispatch for one 100 MW battery) are done and kept. v2 lifts the question from one
-battery to the grid operator's decision.
+**Status:** complete and live at https://sayalilamne.com/grid-battery-dispatch-dashboard/ (18 Dec 2026). v2 replaced the v1
+plan of 17 Dec ([archive/PLAN_v1.md](archive/PLAN_v1.md)), lifting the question from one battery to the grid operator's decision.
+The audit ([AUDIT.md](AUDIT.md)) moved the central case to the CEC's 2025 IEPR forecast (+1.8 GW by 2030).
 **Stack:** Python analysis and tests. React and Vite front end reused from the data center dashboard. GitHub Pages.
 
 ## The question
@@ -43,21 +43,21 @@ battery to the grid operator's decision.
 - The CAISO fleet uses its own **measured 2025 ratio of energy out to energy in: 86.5%**.
 - The range is 82% (EIA, measured 2019) to 88% (the brief).
 
-## Dashboard: four stops (the same structure in every portfolio dashboard)
+## Dashboard: five stops (the same structure in every portfolio dashboard)
 
 1. **Overview:** problem, target and answer in 3 lines, 3 headline numbers, how to use.
-2. **Dashboard:**
+2. **Executive summary:** the gap to each target, plus the baseline and assumptions behind it.
+3. **Dashboard:**
    - Inputs bar: featured day, lever sizes, data-center stress test, battery settings for the zoom-in.
-   - Executive summary KPIs: the gap to each target.
    - **The problem:** the duck curve, counterfactual vs baseline, the year heatmap.
    - **The fix:** overlapping time series for each lever, "Play the day", and the gap waterfall.
    - **Impact vs target:** peak, ramp, curtailment, and the days still missing each target.
    - **Zoom-in on one battery:** the MW vs MWh tank, state of charge, reserve, and the too-early what-if.
    - **Market and policy signals:** LMP vs TOU, and where demand response and TOU fit as levers.
-3. **Recommendation & delivery:**
+4. **Recommendation & delivery:**
    - Decision memo: problem, goals and non-goals, options, recommendation, risks.
    - What it would take: owners (CAISO market rules and FERC, CPUC, utilities, CEC, developers, large customers), time to deliver, dependencies.
-4. **Method & sources:** scope, assumptions, data, validation, limitations.
+5. **Method & sources:** scope, assumptions, data, validation, limitations.
 
 ## Phases
 
@@ -65,9 +65,10 @@ battery to the grid operator's decision.
 |---|---|---|
 | 1 | 2025 CAISO data, quality checks, featured days | Done |
 | 2 | 100 MW battery rules, metrics, tests | Done |
-| 2b | Fleet size from the data, levers, stress test, waterfall, targets, tests | In progress |
-| 3 | Dashboard (the four stops), with a JavaScript port of the rules cross-checked against the Python | Next |
-| 4 | README (the standard 10 sections), executive summary, decision memo, GitHub Pages deploy (confirm before going live) | Then |
+| 2b | Fleet size from the data, levers, stress test, waterfall, targets, tests | Done |
+| 3 | Dashboard (the five stops), with a JavaScript port of the rules cross-checked against the Python | Done |
+| 4 | README (the standard 10 sections), executive summary, decision memo, GitHub Pages deploy | Done |
+| 5 | Audit, verified sources, study guide and workbook | Done |
 
 ## Out of scope
 

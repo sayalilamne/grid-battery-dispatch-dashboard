@@ -7,12 +7,12 @@ Every number on the dashboard is either **measured** (CAISO data), **published**
 
 | Data | Source | Resolution | Used for |
 |---|---|---|---|
-| Demand, solar, wind, net load | CAISO, [Production and Curtailments Data 2025](https://www.caiso.com/library/production-curtailments-data) (`production-and-curtailments-data-2025.xlsx`) | 5 min, MW | Section 1. Dispatch inputs |
-| Solar and wind curtailment (local and system) | CAISO, same library, `production-and-curtailments-data-june-december-2025.xlsx` (one-time bulk upload covering all of 2025) | 5 min, MW | Curtailment KPIs. Renewable absorption |
-| Day-ahead LMP, SP15 trading hub | CAISO OASIS, `PRC_LMP`, market `DAM`, node `TH_SP15_GEN-APND` | Hourly, $/MWh | Price-led dispatch. Section 4 |
-| Real-time LMP, SP15 trading hub | CAISO OASIS, `PRC_INTVL_LMP`, market `RTM` (5-minute real-time dispatch) | 5 min, $/MWh | Section 4 |
-| Actual battery fleet output | CAISO Today's Outlook history, `fuelsource.csv` (column "Batteries") | 5 min, MW | Section 3 reality check |
-| Day-ahead demand forecast | CAISO Today's Outlook history, `demand.csv` | 5 min, MW | Grid-led dispatch uses what was known the day before |
+| Demand, solar, wind, net load | CAISO, [Production and Curtailments Data 2025](https://www.caiso.com/library/production-curtailments-data) (`production-and-curtailments-data-2025.xlsx`) | 5 min, MW | Net load, every layer |
+| Solar and wind curtailment (local and system) | CAISO, same library, `production-and-curtailments-data-june-december-2025.xlsx` (one-time bulk upload covering all of 2025) | 5 min, MW | Curtailment absorbed, battery charging order |
+| Day-ahead LMP, SP15 trading hub | CAISO OASIS, `PRC_LMP`, market `DAM`, node `TH_SP15_GEN-APND` | Hourly, $/MWh | Price-led battery; market signals section |
+| Real-time LMP, SP15 trading hub | CAISO OASIS, `PRC_INTVL_LMP`, market `RTM` (5-minute real-time dispatch) | 5 min, $/MWh | Market signals section |
+| Actual battery fleet output | CAISO Today's Outlook history, `fuelsource.csv` (column "Batteries") | 5 min, MW | The baseline (2025 as it ran); fleet size and efficiency |
+| Published demand; day-ahead demand forecast | CAISO Today's Outlook history, `demand.csv` | 5 min, MW | Demand (excludes storage charging). The forecast is kept for future work; the model uses actuals (perfect foresight) |
 
 ## Battery and industry references
 
@@ -39,14 +39,14 @@ Only the time periods are used. The page does not quote B-19 rates, because the 
 
 Note: B-19 is a PG&E tariff (northern California), while the wholesale price shown is the SP15 hub (southern California). The point is the **difference in kind** between a retail tariff and a wholesale price, not one customer's bill. Both utilities use the same 4–9 pm peak.
 
-## Grid-scale levers (plan v2, added 18 Dec 2026)
+## Grid-scale levers
 
 | Item | Value used | Source | Status |
 |---|---|---|---|
-| Data-center load growth (stress test, central case) | +2.3 GW by 2030 (+3.3 GW by 2035) | CEC forecast as cited by CAISO, [Large load page](https://www.caiso.com/generation-transmission/load/large-load), June 2025 | Check against the final 2025 IEPR ([CEC data centers](https://www.energy.ca.gov/programs-and-topics/topics/data-centers)) |
-| Data-center load (stress test, high case) | 5.1 GW | Utilities' signed data-center agreements, Dec 2025 (CEC). These are requests, not forecast load | Verify in the [CEC data collection report](https://www.energy.ca.gov/sites/default/files/2026-08/Data_Center_Data_Collection_and_Forecasting_ada.pdf) |
+| Data-center load growth (stress test, **central case**) | **+1.8 GW by 2030** (+4.9 GW by 2040), CAISO balancing area | CEC 2025 IEPR forecast, as cited in CAISO's [Large Load Considerations issue paper](https://www.caiso.com/documents/issue-paper-large-load-consideration-jan-20-2026.pdf) (30 Jan 2026) and [large-load page](https://www.caiso.com/generation-transmission/load/large-load) ("as of January 2026") | Verified, 18 Dec 2026. Replaces the June 2025 figure of +2.3 GW by 2030 (+3.3 GW by 2035), which the same page still shows in a chart |
+| Data-center load (stress test, **high case**) | 5.1 GW | CEC [Data Center Methodology Memo](https://www.energy.ca.gov/sites/default/files/2026-04/Data_Center_Methodology_Memo_ada.pdf): of 23,278 MW requested from utilities (Dec 2025), 5,086 MW had signed service agreements, 9,587 MW were active applications and 8,604 MW inquiries | Verified. Requested capacity, not forecast load: the CEC's baseline counts 70% of signed capacity at a 67% utilization factor, so taking all 5.1 GW is a deliberate high case |
 | Flexible-load benchmark | 76 GW of new US load at 0.25% annual curtailment, 98 GW at 0.5%, 126 GW at 1% | Duke Nicholas Institute, [Rethinking Load Growth](https://nicholasinstitute.duke.edu/publications/rethinking-load-growth), Feb 2025 | Comparison only |
-| Demand response size | 1 GW for up to 4 hours | Illustrative. To compare with CAISO's [2025 Summer Loads and Resources Assessment, technical appendix](https://www.caiso.com/documents/2025-summer-loads-and-resources-assessment-technical-appendix.pdf), Table 2.4 | To verify |
+| Demand response size | 1 GW of **new** demand response / TOU, for up to 4 hours | Illustrative. For scale, CAISO's [2025 Summer Loads and Resources Assessment](https://www.caiso.com/documents/2025-summer-loads-and-resources-assessment-technical-appendix.pdf) models 1,116, 1,107, 1,083 and 1,073 MW of demand response in June to September 2025, dispatchable only in the evening net-load peak hours | Verified (context). Today's DR is already inside the 2025 data; the lever adds about as much again |
 | Fleet round-trip efficiency | 86.5% | Measured: 2025 fleet energy out ÷ energy in (CAISO Today's Outlook) | Data |
 | Fleet power and energy | Up to 10.7 GW and 47.5 GWh a day | Measured: running monthly maximum of 2025 fleet output | Data |
 | CAISO 2025 peak demand | 44,434 MW, 21 Aug (instantaneous). Our hourly average is 43,639 MW | [CAISO market performance update, Oct 2025](https://www.caiso.com/documents/market-performance-update-oct-2025.pdf) | Consistent |

@@ -1,5 +1,7 @@
 # Phase 2 checkpoint: battery dispatch on the 2025 CAISO grid
 
+> **Checkpoint note.** Written at the end of Phase 2, before the grid-scale levers. Kept as a record of the analysis; the current method and numbers are in [../METHODOLOGY.md](../METHODOLOGY.md).
+
 A 100 MW / 400 MWh battery (RTE 88%, SOC 10–90%, holding 20 MW of reserve), run hour by hour through all of 2025
 with the rules in [METHODOLOGY.md](../METHODOLOGY.md). Results are from `pipeline/run_dispatch.py`. All 61 tests pass.
 

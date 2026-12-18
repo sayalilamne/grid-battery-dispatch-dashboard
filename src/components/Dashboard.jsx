@@ -44,7 +44,7 @@ export default function Dashboard({ data, grid, res, day, setDay, lv }) {
           <div className="card facts">
             <h3>2025 in four numbers</h3>
             <dl>
-              <dt>Typical evening 3-hour ramp</dt><dd>{fmtGW(data.grid_conditions.q3_when_does_the_evening_ramp_occur.median_ramp_mw)}</dd>
+              <dt>Typical evening 3-hour ramp, before batteries</dt><dd>{fmtGW(data.grid_conditions.q3_when_does_the_evening_ramp_occur.median_ramp_mw)}</dd>
               <dt>Hours with negative net load</dt><dd>{fmtInt(data.grid_conditions.q2_when_does_solar_lower_net_load.hours_net_load_negative)}</dd>
               <dt>Wind and solar curtailed</dt><dd>{(data.grid_conditions.curtailment.annual_mwh / 1e6).toFixed(2)} TWh</dd>
               <dt>Peak demand, 21 Aug 6 pm</dt><dd>{fmtGW(data.grid_conditions.q1_when_is_demand_highest.annual_peak.mw)}</dd>
@@ -178,7 +178,7 @@ function Assumptions({ data, lv }) {
             ['Perfect foresight:', 'each day is known in advance, so smarter scheduling is an upper bound.'],
             ['One cycle a day:', 'battery days run 7 am to 7 am.'],
             ['Not modelled:', 'transmission limits and location; prices do not react to the batteries.'],
-            ['Sizes:', 'the CEC +2.3 GW forecast and 5.1 GW signed are sourced; the 1 GW of demand response and the 50% flexibility are illustrative.'],
+            ['Sizes:', 'the CEC’s +1.8 GW forecast (2025 IEPR) and the 5.1 GW of signed agreements are sourced; the 1 GW of new demand response (about as much again as CAISO’s 1.1 GW today) and the 50% flexibility are illustrative.'],
           ])}
         </div>
       </div>

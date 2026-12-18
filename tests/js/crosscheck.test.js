@@ -61,7 +61,7 @@ test('levers: operate smarter, new storage and demand shifting match', () => {
 for (const name of ['cec_2030_rigid', 'signed_2025_flexible']) {
   test(`waterfall ${name}: every step and the storage needed match`, () => {
     const g = new Grid(data)
-    const lv = name === 'cec_2030_rigid' ? { dc_mw: 2300, shift_mw: 1000, shift_hours: 4 } : { dc_mw: 5100, dc_flexible: true, dc_flex_share: 0.5, shift_mw: 1000, shift_hours: 4 }
+    const lv = name === 'cec_2030_rigid' ? { dc_mw: 1800, shift_mw: 1000, shift_hours: 4 } : { dc_mw: 5100, dc_flexible: true, dc_flex_share: 0.5, shift_mw: 1000, shift_hours: 4 }
     const e = g.evaluate(lv)
     const R = ref.levers[name]
     assert.equal(e.newStorageMw, R.storage_needed_mw)

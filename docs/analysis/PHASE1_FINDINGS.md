@@ -1,5 +1,7 @@
 # Phase 1 checkpoint: 2025 CAISO grid conditions
 
+> **Checkpoint note.** Written at the end of Phase 1, before the grid-scale levers. Kept as a record of the analysis; the current method and numbers are in [../METHODOLOGY.md](../METHODOLOGY.md).
+
 Built from real 2025 CAISO data with `pipeline/build_dataset.py` and `pipeline/grid_conditions.py`.
 All times are Pacific prevailing time, as the hour starting (for example, 18:00 means 18:00–19:00, which CAISO calls HE19).
 

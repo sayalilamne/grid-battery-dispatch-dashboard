@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROC, FIG = ROOT / "data" / "processed", ROOT / "docs" / "analysis"
 
 # Illustrative sizes (sources in docs/SOURCES.md)
-DC_CASES = {"cec_2030": 2300.0,       # CEC forecast: +2.3 GW of data-center load by 2030 (as cited by CAISO, Jun 2025)
+DC_CASES = {"cec_2030": 1800.0,       # CEC 2025 IEPR forecast: +1.8 GW of data centers in CAISO by 2030 (CAISO issue paper, Jan 2026)
             "signed_2025": 5100.0}    # utilities' signed data-center agreements, Dec 2025 (CEC). Requests, not forecast
 SHIFT_MW, SHIFT_H = 1000.0, 4.0       # demand response / TOU: 1 GW for up to 4 hours. Illustrative
 FLEX_SHARE = 0.5                      # a flexible data center can cut up to half its load in an hour. Illustrative
