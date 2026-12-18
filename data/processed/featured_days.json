@@ -1,0 +1,54 @@
+{
+  "spring_surplus": {
+    "date": "2025-05-18",
+    "rule": "Most renewable curtailment of the year",
+    "peak_demand_mw": 25481.9,
+    "peak_demand_hour": 20,
+    "min_net_load_mw": -3501.9,
+    "min_net_load_hour": 11,
+    "ramp3_mw": 19123.3,
+    "ramp3_start_hour": 16,
+    "curtail_mwh": 77896.9,
+    "lmp_da_max": 28.2,
+    "lmp_rt_max": 30.4
+  },
+  "summer_peak": {
+    "date": "2025-08-21",
+    "rule": "Highest demand of the year",
+    "peak_demand_mw": 43639.2,
+    "peak_demand_hour": 18,
+    "min_net_load_mw": 9736.7,
+    "min_net_load_hour": 10,
+    "ramp3_mw": 14335.6,
+    "ramp3_start_hour": 15,
+    "curtail_mwh": 2767.8,
+    "lmp_da_max": 100.2,
+    "lmp_rt_max": 97.5
+  },
+  "steepest_ramp": {
+    "date": "2025-10-05",
+    "rule": "Steepest evening 3-hour net-load ramp of the year",
+    "peak_demand_mw": 27952.9,
+    "peak_demand_hour": 19,
+    "min_net_load_mw": -4278.4,
+    "min_net_load_hour": 12,
+    "ramp3_mw": 25734.5,
+    "ramp3_start_hour": 15,
+    "curtail_mwh": 12418.4,
+    "lmp_da_max": 46.6,
+    "lmp_rt_max": 62.3
+  },
+  "typical": {
+    "date": "2025-02-21",
+    "rule": "Net-load shape closest to the 2025 median hour by hour",
+    "peak_demand_mw": 25053.3,
+    "peak_demand_hour": 18,
+    "min_net_load_mw": -1243.3,
+    "min_net_load_hour": 12,
+    "ramp3_mw": 20271.2,
+    "ramp3_start_hour": 14,
+    "curtail_mwh": 16003.4,
+    "lmp_da_max": 64.2,
+    "lmp_rt_max": 69.3
+  }
+}

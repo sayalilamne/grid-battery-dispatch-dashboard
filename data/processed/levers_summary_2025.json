@@ -1,0 +1,269 @@
+{
+ "targets": {
+  "peak_mw": 32304.0,
+  "max_ramp_mw": 15479.0,
+  "basis": "2025 as it ran, with the real battery fleet"
+ },
+ "fleet": {
+  "rte_measured": 0.8647,
+  "power_mw_by_month": {
+   "1": 6498.25,
+   "2": 6498.25,
+   "3": 7274.167,
+   "4": 9355.5,
+   "5": 9355.5,
+   "6": 10483.0,
+   "7": 10483.0,
+   "8": 10707.333,
+   "9": 10707.333,
+   "10": 10707.333,
+   "11": 10707.333,
+   "12": 10707.333
+  },
+  "energy_mwh_by_month": {
+   "1": 41468.166,
+   "2": 41468.166,
+   "3": 41468.166,
+   "4": 41820.666,
+   "5": 41820.666,
+   "6": 41820.666,
+   "7": 42141.75,
+   "8": 42141.75,
+   "9": 44628.0,
+   "10": 47492.666,
+   "11": 47492.666,
+   "12": 47492.666
+  },
+  "charged_gwh": 14214.0,
+  "delivered_gwh": 12291.3,
+  "smarter_delivered_gwh": 12284.5
+ },
+ "assumptions": {
+  "dc_cases_mw": {
+   "cec_2030": 2300.0,
+   "signed_2025": 5100.0
+  },
+  "shift_mw": 1000.0,
+  "shift_hours": 4.0,
+  "flex_share": 0.5,
+  "new_battery_rte": 0.85,
+  "new_battery_hours": 4.0
+ },
+ "layers": {
+  "counterfactual": {
+   "peak_mw": 39373.0,
+   "peak_gap_mw": 7070.0,
+   "days_over_peak_target": 30.0,
+   "max_ramp_mw": 25734.0,
+   "median_ramp_mw": 19268.0,
+   "days_over_ramp_target": 313.0,
+   "min_mw": -7002.0,
+   "curtailment_absorbed_mwh": 110947.0,
+   "system_curtailment_absorbed_mwh": 8002.0
+  },
+  "baseline": {
+   "peak_mw": 32304.0,
+   "peak_gap_mw": 0.0,
+   "days_over_peak_target": 0.0,
+   "max_ramp_mw": 15479.0,
+   "median_ramp_mw": 10318.0,
+   "days_over_ramp_target": 0.0,
+   "min_mw": -1727.0,
+   "curtailment_absorbed_mwh": 0.0,
+   "system_curtailment_absorbed_mwh": 0.0
+  },
+  "operate_smarter": {
+   "peak_mw": 30956.0,
+   "peak_gap_mw": 0.0,
+   "days_over_peak_target": 0.0,
+   "max_ramp_mw": 16426.0,
+   "median_ramp_mw": 10876.0,
+   "days_over_ramp_target": 4.0,
+   "min_mw": 236.0,
+   "curtailment_absorbed_mwh": 987689.0,
+   "system_curtailment_absorbed_mwh": 129912.0
+  }
+ },
+ "waterfalls": {
+  "cec_2030_rigid": {
+   "dc_mw": 2300.0,
+   "flexible": false,
+   "storage_needed_mw": 350.0,
+   "steps": [
+    {
+     "step": "baseline",
+     "peak_mw": 34604.0,
+     "gap_mw": 2300.0,
+     "max_ramp_mw": 15479.0,
+     "days_over_peak_target": 6
+    },
+    {
+     "step": "operate_smarter",
+     "peak_mw": 33256.0,
+     "gap_mw": 952.0,
+     "max_ramp_mw": 16426.0,
+     "days_over_peak_target": 1
+    },
+    {
+     "step": "shift_demand",
+     "peak_mw": 32460.0,
+     "gap_mw": 156.0,
+     "max_ramp_mw": 16426.0,
+     "days_over_peak_target": 1
+    },
+    {
+     "step": "build_storage",
+     "peak_mw": 32288.0,
+     "gap_mw": 0.0,
+     "max_ramp_mw": 16184.0,
+     "days_over_peak_target": 0
+    }
+   ],
+   "shift": {
+    "event_days": 1,
+    "mwh_moved": 4000.0
+   }
+  },
+  "cec_2030_flexible": {
+   "dc_mw": 2300.0,
+   "flexible": true,
+   "storage_needed_mw": 0.0,
+   "steps": [
+    {
+     "step": "baseline",
+     "peak_mw": 34604.0,
+     "gap_mw": 2300.0,
+     "max_ramp_mw": 15479.0,
+     "days_over_peak_target": 6
+    },
+    {
+     "step": "operate_smarter",
+     "peak_mw": 33256.0,
+     "gap_mw": 952.0,
+     "max_ramp_mw": 16426.0,
+     "days_over_peak_target": 1
+    },
+    {
+     "step": "flexible_dc",
+     "peak_mw": 32304.0,
+     "gap_mw": 0.0,
+     "max_ramp_mw": 16426.0,
+     "days_over_peak_target": 0
+    },
+    {
+     "step": "shift_demand",
+     "peak_mw": 32304.0,
+     "gap_mw": 0.0,
+     "max_ramp_mw": 16426.0,
+     "days_over_peak_target": 0
+    }
+   ],
+   "flex": {
+    "hours_cut": 6,
+    "mwh_cut": 4937.0,
+    "share_of_dc_energy_pct": 0.02
+   },
+   "shift": {
+    "event_days": 0,
+    "mwh_moved": 0.0
+   }
+  },
+  "signed_2025_rigid": {
+   "dc_mw": 5100.0,
+   "flexible": false,
+   "storage_needed_mw": 7300.0,
+   "steps": [
+    {
+     "step": "baseline",
+     "peak_mw": 37404.0,
+     "gap_mw": 5100.0,
+     "max_ramp_mw": 15479.0,
+     "days_over_peak_target": 20
+    },
+    {
+     "step": "operate_smarter",
+     "peak_mw": 36056.0,
+     "gap_mw": 3752.0,
+     "max_ramp_mw": 16426.0,
+     "days_over_peak_target": 11
+    },
+    {
+     "step": "shift_demand",
+     "peak_mw": 35260.0,
+     "gap_mw": 2956.0,
+     "max_ramp_mw": 16426.0,
+     "days_over_peak_target": 8
+    },
+    {
+     "step": "build_storage",
+     "peak_mw": 32285.0,
+     "gap_mw": 0.0,
+     "max_ramp_mw": 12162.0,
+     "days_over_peak_target": 0
+    }
+   ],
+   "shift": {
+    "event_days": 9,
+    "mwh_moved": 31259.0
+   }
+  },
+  "signed_2025_flexible": {
+   "dc_mw": 5100.0,
+   "flexible": true,
+   "storage_needed_mw": 850.0,
+   "steps": [
+    {
+     "step": "baseline",
+     "peak_mw": 37404.0,
+     "gap_mw": 5100.0,
+     "max_ramp_mw": 15479.0,
+     "days_over_peak_target": 20
+    },
+    {
+     "step": "operate_smarter",
+     "peak_mw": 36056.0,
+     "gap_mw": 3752.0,
+     "max_ramp_mw": 16426.0,
+     "days_over_peak_target": 11
+    },
+    {
+     "step": "flexible_dc",
+     "peak_mw": 33506.0,
+     "gap_mw": 1202.0,
+     "max_ramp_mw": 16426.0,
+     "days_over_peak_target": 2
+    },
+    {
+     "step": "shift_demand",
+     "peak_mw": 32710.0,
+     "gap_mw": 406.0,
+     "max_ramp_mw": 16426.0,
+     "days_over_peak_target": 1
+    },
+    {
+     "step": "build_storage",
+     "peak_mw": 32295.0,
+     "gap_mw": 0.0,
+     "max_ramp_mw": 15844.0,
+     "days_over_peak_target": 0
+    }
+   ],
+   "flex": {
+    "hours_cut": 69,
+    "mwh_cut": 92395.0,
+    "share_of_dc_energy_pct": 0.21
+   },
+   "shift": {
+    "event_days": 2,
+    "mwh_moved": 5242.0
+   }
+  }
+ },
+ "hosting_capacity_mw": {
+  "today": 0.0,
+  "operate_smarter": 1300.0,
+  "plus_shift_demand": 2100.0,
+  "plus_storage_any_amount": 5300.0,
+  "flexible_dc_with_all_levers": 7100.0
+ }
+}

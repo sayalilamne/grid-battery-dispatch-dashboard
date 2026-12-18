@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "dashboard", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "5174"], "port": 5174 },
+    { "name": "build-preview", "runtimeExecutable": "npm", "runtimeArgs": ["run", "preview", "--", "--port", "4174", "--strictPort"], "port": 4174 }
+  ]
+}

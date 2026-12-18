@@ -1,0 +1,117 @@
+{
+  "year": 2025,
+  "timezone": "America/Los_Angeles",
+  "hours_in_year": 8760,
+  "checks": [
+    {
+      "name": "Every operating hour present",
+      "passed": true,
+      "detail": "8760 hours"
+    },
+    {
+      "name": "At most 3 hours filled by interpolation in any column",
+      "passed": true,
+      "detail": {
+        "outlook_demand_mw": [
+          "2025-11-02 01:00:00-08:00"
+        ],
+        "demand_da_forecast_mw": [
+          "2025-11-02 01:00:00-08:00"
+        ],
+        "battery_fleet_mw": [
+          "2025-11-02 01:00:00-08:00"
+        ],
+        "outlook_solar_mw": [
+          "2025-11-02 01:00:00-08:00"
+        ]
+      }
+    },
+    {
+      "name": "No gaps in demand, solar, wind, net load or prices",
+      "passed": true,
+      "detail": {
+        "demand_mw": 0,
+        "load_incl_storage_mw": 0,
+        "battery_fleet_mw": 0,
+        "solar_mw": 0,
+        "wind_mw": 0,
+        "net_load_mw": 0,
+        "lmp_da": 0,
+        "lmp_rt": 0
+      }
+    },
+    {
+      "name": "CAISO's net load column = its load - solar - wind",
+      "passed": true,
+      "detail": "max difference 0.0000 MW"
+    },
+    {
+      "name": "Production-file load minus published demand tracks battery fleet charging",
+      "passed": true,
+      "detail": "correlation 0.988; median residual 231 MW (other storage and participating load)"
+    },
+    {
+      "name": "Solar is about zero at night (22:00-04:00): under 0.5% of peak solar",
+      "passed": true,
+      "detail": "max 92.0 MW; 73 night hours above 20 MW (a known quirk of the production file)"
+    },
+    {
+      "name": "Demand in a plausible range for CAISO (10-55 GW)",
+      "passed": true,
+      "detail": "11021 to 43639 MW"
+    },
+    {
+      "name": "Published demand agrees with production-file load minus fleet charging (median < 500 MW, 99th pct < 2,000 MW)",
+      "passed": true,
+      "detail": "median 282 MW, 99th pct 1341 MW"
+    },
+    {
+      "name": "No negative demand, wind or curtailment",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Today's Outlook solar agrees with the production file (median gap < 2% of peak)",
+      "passed": true,
+      "detail": "median 56 MW"
+    },
+    {
+      "name": "Real-time 5-minute prices complete (105,120 intervals)",
+      "passed": true,
+      "detail": "105144 intervals fetched"
+    }
+  ],
+  "gaps": {},
+  "filled_hours": {
+    "outlook_demand_mw": [
+      "2025-11-02 01:00:00-08:00"
+    ],
+    "demand_da_forecast_mw": [
+      "2025-11-02 01:00:00-08:00"
+    ],
+    "battery_fleet_mw": [
+      "2025-11-02 01:00:00-08:00"
+    ],
+    "outlook_solar_mw": [
+      "2025-11-02 01:00:00-08:00"
+    ]
+  },
+  "annual": {
+    "demand_twh": 208.5,
+    "solar_twh": 57.24,
+    "wind_twh": 22.08,
+    "curtailment_twh": 3.766,
+    "curtailment_solar_share": 0.925,
+    "curtailment_system_share": 0.165,
+    "peak_demand_mw": 43639,
+    "peak_demand_hour_local": "2025-08-21 18:00:00-07:00",
+    "min_net_load_mw": -7002,
+    "min_net_load_hour_local": "2025-04-23 13:00:00-07:00",
+    "lmp_da_mean": 32.22,
+    "lmp_rt_mean": 31.19,
+    "hours_da_negative": 976,
+    "hours_rt_negative": 964,
+    "battery_fleet_max_discharge_mw": 10707,
+    "battery_fleet_max_charge_mw": 9289
+  }
+}

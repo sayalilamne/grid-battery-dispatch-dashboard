@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Raw downloads (about 120 MB). Rebuild with the scripts in pipeline/fetch_*.py
+data/raw/
+
+# Front end
+node_modules/
+dist/
+.DS_Store
+.claude/settings.local.json
